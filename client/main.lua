@@ -251,6 +251,8 @@ end
 
 RegisterNetEvent('qb-spawn:client:setupSpawns', function()
     spawns = {}
+    currentButtonId = 1
+    previousButtonId = 1
 
     local lastCoords, lastPropertyId = lib.callback.await('qbx_spawn:server:getLastLocation')
     if lastCoords then
