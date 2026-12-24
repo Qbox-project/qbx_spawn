@@ -31,13 +31,21 @@ local function managePlayer()
     end)
 end
 
+---Keeps a marker on the printed map, which only shows the mainland and not places like Cayo Perico.
+---@param coords vector3 | vector4 | { x: number, y: number }
+---@return number x
+---@return number y
+local function getMapCoords(coords)
+    return lib.math.clamp(coords.x, -4000.0, 4000.0), lib.math.clamp(coords.y, -3200.0, 7500.0)
+end
+
 local function createSpawnArea()
     for i = 1, #spawns, 1 do
-        local spawn = spawns[i]
+        local mapX, mapY = getMapCoords(spawns[i].coords)
         BeginScaleformMovieMethod(scaleform, 'ADD_AREA')
         ScaleformMovieMethodAddParamInt(i)
-        ScaleformMovieMethodAddParamFloat(spawn.coords.x)
-        ScaleformMovieMethodAddParamFloat(spawn.coords.y)
+        ScaleformMovieMethodAddParamFloat(mapX)
+        ScaleformMovieMethodAddParamFloat(mapY)
         ScaleformMovieMethodAddParamFloat(500.0)
         ScaleformMovieMethodAddParamInt(255)
         ScaleformMovieMethodAddParamInt(0)
@@ -104,6 +112,7 @@ end
 
 local function scaleformDetails(index)
     local spawn = spawns[index]
+    local mapX, mapY = getMapCoords(spawn.coords)
     local arrowStart = {
         vec2(-3150.25, -1427.83),
         vec2(4173.08, 1338.72),
@@ -112,8 +121,8 @@ local function scaleformDetails(index)
 
     BeginScaleformMovieMethod(scaleform, 'ADD_HIGHLIGHT')
     ScaleformMovieMethodAddParamInt(index)
-    ScaleformMovieMethodAddParamFloat(spawn.coords.x)
-    ScaleformMovieMethodAddParamFloat(spawn.coords.y)
+    ScaleformMovieMethodAddParamFloat(mapX)
+    ScaleformMovieMethodAddParamFloat(mapY)
     ScaleformMovieMethodAddParamFloat(500.0)
     ScaleformMovieMethodAddParamInt(0)
     ScaleformMovieMethodAddParamInt(255)
@@ -132,8 +141,8 @@ local function scaleformDetails(index)
     BeginScaleformMovieMethod(scaleform, 'ADD_TEXT')
     ScaleformMovieMethodAddParamInt(index)
     ScaleformMovieMethodAddParamTextureNameString(spawn.label)
-    ScaleformMovieMethodAddParamFloat(spawn.coords.x)
-    ScaleformMovieMethodAddParamFloat(spawn.coords.y - 500)
+    ScaleformMovieMethodAddParamFloat(mapX)
+    ScaleformMovieMethodAddParamFloat(mapY - 500)
     ScaleformMovieMethodAddParamFloat(25 - math.random(0, 50))
     ScaleformMovieMethodAddParamInt(24)
     ScaleformMovieMethodAddParamInt(100)
@@ -147,8 +156,8 @@ local function scaleformDetails(index)
     ScaleformMovieMethodAddParamInt(index)
     ScaleformMovieMethodAddParamFloat(randomCoords.x)
     ScaleformMovieMethodAddParamFloat(randomCoords.y)
-    ScaleformMovieMethodAddParamFloat(spawn.coords.x)
-    ScaleformMovieMethodAddParamFloat(spawn.coords.y)
+    ScaleformMovieMethodAddParamFloat(mapX)
+    ScaleformMovieMethodAddParamFloat(mapY)
     ScaleformMovieMethodAddParamFloat(math.random(30, 80))
     EndScaleformMovieMethod()
 
