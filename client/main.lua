@@ -189,9 +189,16 @@ local function updateScaleform()
     scaleformDetails(currentButtonId)
 end
 
+---@param control number
+---@return boolean
+local function isControlJustReleased(control)
+    -- Other resources can disable every control, for example while the player is dead.
+    return IsControlJustReleased(0, control) or IsDisabledControlJustReleased(0, control)
+end
+
 local function inputHandler()
     while DoesCamExist(previewCam) do
-        if IsControlJustReleased(0, 188) then
+        if isControlJustReleased(188) then
             previousButtonId = currentButtonId
             currentButtonId -= 1
 
@@ -200,7 +207,7 @@ local function inputHandler()
             end
 
             updateScaleform()
-        elseif IsControlJustReleased(0, 187) then
+        elseif isControlJustReleased(187) then
             previousButtonId = currentButtonId
             currentButtonId += 1
 
@@ -209,7 +216,7 @@ local function inputHandler()
             end
 
             updateScaleform()
-        elseif IsControlJustReleased(0, 191) then
+        elseif isControlJustReleased(191) then
             DoScreenFadeOut(1000)
 
             while not IsScreenFadedOut() do
