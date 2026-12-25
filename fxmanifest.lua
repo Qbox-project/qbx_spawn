@@ -4,7 +4,7 @@ game 'gta5'
 name 'qbx_spawn'
 description 'Spawn selection for Qbox'
 repository 'https://github.com/Qbox-project/qbx_spawn'
-version '0.1.1'
+version '0.2.0'
 
 ox_lib 'locale'
 
