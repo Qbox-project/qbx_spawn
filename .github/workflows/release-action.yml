@@ -39,7 +39,7 @@ jobs:
 
             - name: Update CHANGELOG
               id: changelog
-              uses: requarks/changelog-action@b78a3354a01f4a1affb484b9264b506a815c46b1 # v1
+              uses: requarks/changelog-action@v1
               continue-on-error: true
               with:
                 token: ${{ steps.generate_token.outputs.token }}
@@ -49,7 +49,7 @@ jobs:
                 writeToFile: false
 
             - name: Create Release
-              uses: ncipollo/release-action@2c591bcc8ecdcd2db72b97d6147f871fcd833ba5 # v1.14.0
+              uses: ncipollo/release-action@v1.14.0
               with:
                 allowUpdates: true
                 draft: false
